@@ -1,0 +1,166 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.wib-frame {
+  display: block;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  scroll-margin-top: var(--wib-scroll-offset, 96px);
+  line-height: 0;
+}
+.wib-frame:target { outline: 2px solid var(--wib-accent, #be2344); outline-offset: 3px; }
+.wib-frame > :is(picture, a) { display: block; }
+.wib-frame img { max-width: 100%; }
+.wib-ui, .wib-frame .wib-pin {
+  --accent: var(--wib-accent, #be2344);
+  --line: #eadde0;
+  color: #241f22;
+  font: 500 16px/1.4 system-ui, sans-serif;
+  text-align: start;
+}
+.wib-ui *, .wib-ui, .wib-frame .wib-pin { box-sizing: border-box; }
+.wib-ui [hidden], #wib-preview:not([open]) { display: none !important; }
+.wib-ui button, .wib-ui a.wib-primary, .wib-frame button.wib-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  min-height: 44px;
+  background: white;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  box-shadow: none;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+}
+.wib-ui svg, .wib-frame .wib-pin svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.wib-ui :is(a, button):focus-visible, .wib-frame .wib-pin:focus-visible {
+  outline: 3px solid #2856c5;
+  outline-offset: 2px;
+}
+.wib-frame button.wib-pin {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  top: 10px;
+  width: 44px;
+  border: 0;
+}
+.wib-frame button.wib-pin:is(:hover, [aria-pressed=true]) { color: var(--accent); }
+#wib-shelf {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 99990;
+}
+#wib-shelf .wib-trigger, #wib-preview a.wib-primary {
+  background: var(--accent);
+  color: white;
+  border: 0;
+}
+#wib-shelf .wib-trigger {
+  position: relative;
+  display: flex;
+  width: 52px;
+  height: 52px;
+}
+.wib-count {
+  position: absolute;
+  right: -5px;
+  top: -6px;
+  min-width: 22px;
+  padding-inline: 5px;
+  background: #241f22;
+  border-radius: 20px;
+  font: 700 12px/22px system-ui, sans-serif;
+}
+.wib-tray, #wib-preview {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 36px #28121c20;
+}
+.wib-tray {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  right: 0;
+  bottom: 66px;
+  width: min(360px, 100vw - 32px);
+  max-height: calc(100vh - 120px);
+  max-height: calc(100dvh - 120px);
+}
+.wib-header, .wib-entry, .wib-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.wib-header {
+  padding: 12px 14px 12px 18px;
+  background: #fff7f8;
+  font-size: 18px;
+}
+.wib-header strong, .wib-entry span {
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.wib-ui button.wib-round { flex: 0 0 44px; }
+.wib-ui button:is(.wib-round, .wib-remove):hover { border-color: var(--accent); color: var(--accent); }
+.wib-list { overflow-y: auto; overscroll-behavior: contain; padding: 14px; }
+.wib-entry + .wib-entry { margin-top: 12px; }
+.wib-entry button.wib-thumb {
+  justify-content: flex-start;
+  flex: 1;
+  min-width: 0;
+  padding-right: 6px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  text-align: start;
+}
+.wib-entry button.wib-thumb:hover { background: rgb(190 35 68 / 5%); }
+.wib-thumb img { width: 60px; height: 72px; object-fit: cover; border-radius: 12px; }
+.wib-empty { margin: 8px; text-align: center; font-size: 15px; }
+.wib-note { padding: 12px; color: #685c60; text-align: center; border-top: 1px solid var(--line); font-size: 13px; }
+#wib-preview {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: auto;
+  width: min(620px, 100vw - 24px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+#wib-preview::backdrop { background: rgb(23 14 20 / 70%); }
+#wib-preview > img {
+  display: block;
+  margin: auto;
+  width: 100%;
+  object-fit: contain;
+  max-height: calc(100vh - 180px);
+  max-height: calc(100dvh - 180px);
+  min-height: 90px;
+}
+.wib-actions { justify-content: center; padding: 14px 8px; font-size: 15px; }
+.wib-actions button.wib-remove, #wib-preview a.wib-primary { padding-inline: clamp(12px, 4vw, 24px); }
+#wib-preview a.wib-primary:hover { text-decoration: underline; }
